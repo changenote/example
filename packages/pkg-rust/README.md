@@ -1,7 +1,5 @@
 # pkg-rust
 
-Example Rust library with no external dependencies.
-
 ```rust
 use pkg_rust::hello;
 
