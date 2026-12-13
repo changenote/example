@@ -3,8 +3,7 @@
 Tested examples for the [changenote CLI](https://github.com/changenote/changenote) and [GitHub Actions](https://github.com/changenote/action).
 Inspect change notes, SemVer release plans, version sources, and release workflows across Python, Node.js, Rust, Go, Android, and Lean 4.
 
-The fixtures in `examples/` have separate configurations and known starting versions.
-The packages in `packages/` use the root configuration and have a real release workflow.
+Use `examples/` for isolated experiments. The packages in `packages/` have a real release workflow.
 
 ## Install and use
 
@@ -60,13 +59,7 @@ cp -R examples/notes/mixed/fixture/. "$work/"
 changenote --root "$work" status
 ```
 
-`status` prints JSON without changing files.
-Compare it with [expected-status.json](examples/notes/mixed/expected-status.json):
-
-| Package | Starting version | Planned version | Bump |
-| --- | --- | --- | --- |
-| `pkg-node` | `1.2.3` | `1.2.4` | patch |
-| `pkg-python` | `1.2.3` | `1.3.0` | minor |
+Compare the JSON with [expected-status.json](examples/notes/mixed/expected-status.json).
 
 Keep experiments in temporary fixture copies.
 Never copy sample notes into the root `.changenote/` directory: it is an active release queue.
@@ -81,13 +74,13 @@ Never copy sample notes into the root `.changenote/` directory: it is an active 
 | [Android apps](examples/android/README.md) | Native `gradle.properties` versions and build-code increments |
 | [Lean 4 packages](examples/lean/README.md) | Native `lakefile.toml` versions and unchanged toolchain pins |
 | [pnpm and Bun](examples/package-managers/README.md) | Offline workspace releases with existing pnpm and Bun text lockfiles |
-| [PR note checks](examples/check/README.md) | Committed changes, release exemptions, and validation failures |
+| [PR note checks](examples/check/README.md) | Committed changes, missing notes, and release exemptions |
 | [Release Actions](examples/actions/README.md) | Root, composed, command-hook, and external-CI workflow templates |
 | [Publication inspection](examples/inspect/README.md) | Read-only workflow template and mock publication reports |
 
 These examples cover specific CLI and Action revisions, not every feature of the latest release.
 The workflow templates remain inactive outside `.github/workflows/`.
-Expected changelog files are reference output; `status` does not generate them.
+Use the expected changelogs as reference output, not as fixture input.
 
 ## Verify all examples
 
@@ -108,83 +101,35 @@ uv run --no-project --with pyyaml python -m unittest discover -s scripts -p 'tes
 
 For a local CLI build, pass its absolute executable path to `--cli`.
 
-- The verifier checks 11 fixtures, note creation, default and detailed plans, PR note checks, inspection mock reports, and failure cases.
-  - It uses temporary copies and checks that the source repository stays unchanged.
-  - It compares expected changelog excerpts with planned notes; it does not generate release files.
-- The workflow tests check Action pins, permissions, event routing, CLI reuse, and publication guards.
-  - They also check template syntax when `actionlint` is installed.
-
 These checks do not run `version`, `tag`, or publication, and do not contact GitHub.
-Actual release writes are tested in the core CLI repository and in the separate package-manager, Android, and Lean verifiers below.
+Install `actionlint` to include workflow syntax checks.
+
+The three optional checks below require a newer local CLI build than the CI pin.
+They run `version` only on disposable fixture copies.
 
 ### pnpm and Bun verification
 
-The [package-manager fixtures](examples/package-managers/README.md) require a newer local CLI build, pnpm, and Bun.
-They are not covered by the older CI CLI pin above.
-With sibling checkouts, run:
-
-```sh
-cargo build --locked --manifest-path ../changenote/Cargo.toml -p changenote
-uv run --no-project python scripts/verify_package_managers.py --cli ../changenote/target/debug/changenote
-```
-
-This separate verifier runs `version` only in temporary copies, then checks frozen/offline lockfile consistency and script suppression.
-It does not change active packages or source fixtures, and does not run tags or publication.
+For the [package-manager fixtures](examples/package-managers/README.md#verify-with-a-local-cli-build), install both pnpm and Bun.
 
 ### Android verification
 
-The [Android fixture](examples/android/README.md) requires a newer local CLI
-with native `gradle.properties` support. It is not covered by the older CI pin.
-With sibling checkouts, run:
-
-```sh
-cargo build --locked --manifest-path ../changenote/Cargo.toml -p changenote
-uv run --no-project python scripts/verify_android.py --cli ../changenote/target/debug/changenote
-```
-
-This verifier checks version `0.10.0` to `0.11.0` and code `20` to `21`.
-It runs release writes only in a temporary copy, preserves other properties,
-and uses no separate `VERSION` file. No Java, Gradle, or Android SDK is needed.
-It does not change active packages, workflows, or release configuration.
+The [Android check](examples/android/README.md) needs no Java, Gradle, or Android SDK.
 
 ### Lean 4 verification
 
-The [Lean fixture](examples/lean/README.md) requires a newer local CLI build
-with `lakefile.toml` support. It is not covered by the older CI CLI pin.
-With sibling checkouts, run:
-
-```sh
-cargo build --locked --manifest-path ../changenote/Cargo.toml -p changenote
-uv run --no-project python scripts/verify_lean.py --cli ../changenote/target/debug/changenote
-```
-
-This verifier runs `version` only in temporary copies.
-It checks the native `lakefile.toml` version update and unchanged Lean sources,
-toolchain pins, and dependency manifests. No separate `VERSION` file is used.
-It needs no Lean runtime and does not run tags, publication, or active-package releases.
-The fixture guide includes separate library-build commands for Lean 4.35.0.
+The [Lean check](examples/lean/README.md) needs no Lean runtime.
+To build the library separately, follow the [sample build instructions](examples/lean/README.md#build-the-sample-library).
 
 ## Repository packages
 
-The active [configuration](.changenote/config.json) uses a plain-text `VERSION` file in each package directory.
-These package versions are independent of fixture versions.
+The [active configuration](.changenote/config.json) is independent of the fixtures.
+See the package guides for [Python](packages/pkg-python/README.md), [Node.js](packages/pkg-node/README.md), [Rust](packages/pkg-rust/README.md), and [Go](packages/pkg-go/README.md).
 
-| Package | Directory | Package guide |
-| --- | --- | --- |
-| `pkg-python` | `packages/pkg-python` | [Python](packages/pkg-python/README.md) |
-| `pkg-node` | `packages/pkg-node` | [Node.js](packages/pkg-node/README.md) |
-| `pkg-rust` | `packages/pkg-rust` | [Rust](packages/pkg-rust/README.md) |
-| `pkg-go` | `packages/pkg-go` | [Go](packages/pkg-go/README.md) |
-
-The manifest fixture has its own configuration; it does not change these active version sources.
-The package guides describe their run or test commands.
-The Python package has no automated tests; run its smoke check from the repository root with Python 3.14 or later:
+Run the Python smoke check from the repository root with Python 3.14 or later:
 
 ```sh
 uv run --locked pkg-python
 ```
-
-Expected output: `Hello from pkg-python!`.
 
 ### Historical Python release
 
@@ -195,33 +140,22 @@ Use the isolated [highest-bump fixture](examples/notes/highest/) to test patch a
 
 ## Release automation
 
-The active [Release workflow](.github/workflows/release.yml) runs only on `main`.
-It has two steps: checkout, then `changenote/action@339f86c81883cb39f3003a38534ca87c97d1d7c2` with `operation: auto`.
-
-| Trigger | Behavior |
-| --- | --- |
-| Push to `main` | Manage the Release PR and publish incomplete validated batches as Git tags and GitHub Releases |
-| Manual dispatch on `main` | Manage the Release PR only; no publication retry menu |
-
-The root Action installs the CLI and prepares project tools.
-It uses the default latest stable PyPI CLI, installed as a prebuilt wheel through uv outside the checkout.
-It does not build the CLI from source.
-The Action SHA pins Action code, not the CLI; different jobs or runs can resolve different CLI versions.
-The Action does not merge PRs or upload packages to registries.
+The [Release workflow](.github/workflows/release.yml) is active. A push to `main` can publish Git tags and GitHub Releases.
+The Action SHA does not pin the CLI; different jobs or runs can resolve different CLI versions.
 
 Use the inactive [composed template](examples/actions/composed.yml) for separate PR management, inspection, and exact-commit publication jobs.
 Its manual menu supports explicit publication retries after review.
 Use the [command-hook template](examples/actions/command-hooks.yml) for project-owned publication scripts.
 Use the [external CI template](examples/actions/external-ci.yml) for external CI and Docker jobs at the verified release commit.
-The [inspection template](examples/inspect/README.md) provides read-only reports with `contents: read` and no consumer checkout.
-Inspection returns completed batches too; automatic publication must check `publication-needed`, not only `release-commit`.
+Use the [inspection template](examples/inspect/README.md) for read-only reports.
+For automatic publication, check `publication-needed`, not only `release-commit`.
 
 ## Release safety
 
 - Do not dispatch the Release workflow to test examples or add fictional notes to force a release.
 - Do not run `version`, `tag`, or publication against active packages to compare fixture output.
-  - If you test `version`, use a disposable fixture checkout: it updates versions and changelogs, saves a release batch, and consumes notes.
-- Preserve the historical [release batch](.changenote/releases.json), which contains legacy `notes` fields.
+  - If you test `version`, use a disposable fixture checkout.
+- Preserve the historical [release batch](.changenote/releases.json), including its legacy `notes` fields.
   - Do not change its format, move published tags, replace Releases, or rewrite release text.
 - Keep workflow templates inactive until a maintainer reviews them for deployment.
   - Validate tools, token permissions, branch rules, caches, and publication in an authorized disposable repository.

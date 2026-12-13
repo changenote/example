@@ -1,16 +1,16 @@
 # Note Examples
 
-All fixtures start at `1.2.3`. Each directory contains `fixture/` and `expected-status.json`. Fixtures with releases also contain illustrative `expected-*-CHANGELOG.md` files. Only files inside the copied `fixture/` participate in its plan.
+Copy only the `fixture/` directory. Keep the expected output separate for comparison.
 
-| Fixture | Notes | Expected result |
-| --- | --- | --- |
-| `patch` | One Python patch | `1.2.4` |
-| `major` | Breaking Python API change with migration steps | `2.0.0` |
-| `shared` | One patch note for Python and Node.js | Both `1.2.4`, with separate package tags |
-| `empty` | No pending notes | Empty plan (`[]`); version stays `1.2.3` |
-| `highest` | Two patches and one minor | One bump to `1.3.0`, not three bumps |
-| `mixed` | Python minor and Node.js patch in one note | Python `1.3.0`, Node.js `1.2.4` |
-| `multiline` | Minor with nested list and fenced code | `1.3.0`; Markdown stays inside its list item |
+| Fixture | What to try |
+| --- | --- |
+| [patch](patch/) | A single fix |
+| [major](major/) | A breaking change with migration steps |
+| [shared](shared/) | One bump for multiple packages |
+| [empty](empty/) | No pending notes |
+| [highest](highest/) | Different bumps for one package |
+| [mixed](mixed/) | Different bumps in one note |
+| [multiline](multiline/) | A nested list and fenced code |
 
 ## Inspect existing notes
 
@@ -23,7 +23,7 @@ changenote --root "$work" status
 changenote --root "$work" status --include-note-bumps
 ```
 
-Default output must match `highest/expected-status.json`. The opt-in output adds `note_bumps` aligned with `notes`. The highest bump controls the package version, but each note retains its own heading in the changelog. Empty bump groups are omitted.
+Compare the default output with [expected-status.json](highest/expected-status.json). Use the second command to compare each note's bump with the package bump.
 
 ## Create a mixed-bump note
 
@@ -37,18 +37,10 @@ changenote --root "$work" add shared --minor pkg-python --patch pkg-node -m "Upd
 changenote --root "$work" status
 ```
 
-The output must match `mixed/expected-status.json`. The generated note contains:
+Compare the output with [expected-status.json](mixed/expected-status.json).
+To give more packages the same bump, repeat the corresponding option. Do not combine mixed-bump options with `--package` or `--bump`.
 
-```markdown
----
-pkg-node: patch
-pkg-python: minor
----
-
-Update shared API
-```
-
-Repeat each bump option for more packages. Do not combine mixed-bump options with `--package` or `--bump`. Conflicting assignments, unknown packages, and an existing note filename fail without overwriting files. The original shared-bump syntax remains supported:
+To add another note with a shared bump:
 
 ```sh
 changenote --root "$work" add another -p pkg-python -p pkg-node --bump patch -m "Fix shared output"
@@ -68,7 +60,7 @@ changenote --root "$work" add shared -p pkg-python -p pkg-node --bump patch -m "
 changenote --root "$work" status
 ```
 
-The output must match `shared/expected-status.json`. Both packages receive the same summary and patch bump. Tags use `changenote/<package>@v1.2.4` because the config contains two packages.
+Compare the output with [expected-status.json](shared/expected-status.json).
 
 ## Inspect a breaking change
 
@@ -78,7 +70,7 @@ cp -R examples/notes/major/fixture/. "$work/"
 changenote --root "$work" status
 ```
 
-The output must match `major/expected-status.json`. The note describes a sample API change, its effect, and the required replacement call. This fixture explicitly requests `major`, so `1.2.3` becomes `2.0.0`. The CLI does not infer the bump from the summary. The single configured package uses the tag `v2.0.0`.
+Compare [the migration instructions](major/fixture/.changenote/breaking.md) with [expected-status.json](major/expected-status.json).
 
 ## Inspect an empty plan
 
@@ -88,8 +80,8 @@ cp -R examples/notes/empty/fixture/. "$work/"
 changenote --root "$work" status
 ```
 
-The output must match `empty/expected-status.json`: `[]`. A configured package without pending notes has no planned release. `status` leaves its version file unchanged and does not create a changelog.
+Compare the output with [expected-status.json](empty/expected-status.json).
 
 ## Generated changelog excerpts
 
-The expected changelog files show output from a release, not files written by `status`. For example, `mixed/expected-pkg-python-CHANGELOG.md` has `Minor Changes`; Node.js has `Patch Changes` for the same summary. New entries preserve the existing title and introduction above version headings. The verifier never consumes fixture notes or creates tags.
+Use the expected changelogs as examples of release output, not `status` output. Compare the [Python](mixed/expected-pkg-python-CHANGELOG.md) and [Node.js](mixed/expected-pkg-node-CHANGELOG.md) headings for the same note.

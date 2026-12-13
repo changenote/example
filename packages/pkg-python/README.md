@@ -1,8 +1,5 @@
 # pkg-python
 
-This example package prints `Hello from pkg-python!`.
-It does not accept a custom name or greeting.
-
 From the repository root, run:
 
 ```sh

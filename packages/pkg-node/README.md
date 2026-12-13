@@ -1,7 +1,5 @@
 # pkg-node
 
-Example Node.js package with no external dependencies.
-
 ```js
 import { hello } from "pkg-node";
 

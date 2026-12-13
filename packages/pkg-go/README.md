@@ -1,7 +1,6 @@
 # pkg-go
 
-Example Go package with no external dependencies. The module path
-`example.com/pkg-go` is a placeholder; replace it before publication.
+The module path `example.com/pkg-go` is a placeholder; replace it before publication.
 
 ```go
 package main
