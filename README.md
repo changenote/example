@@ -140,7 +140,9 @@ Use the isolated [highest-bump fixture](examples/notes/highest/) to test patch a
 
 ## Release automation
 
-The [Release workflow](.github/workflows/release.yml) is active. A push to `main` can publish Git tags and GitHub Releases.
+The [Release workflow](.github/workflows/release.yml) uses `changenote/action` v0.5.0.
+On pushes to `main`, `push-git-tags` and `create-github-releases` enable Git tags and GitHub Releases.
+Manual runs only manage the Release PR.
 The Action SHA does not pin the CLI; different jobs or runs can resolve different CLI versions.
 
 Use the inactive [composed template](examples/actions/composed.yml) for separate PR management, inspection, and exact-commit publication jobs.
@@ -162,6 +164,6 @@ For automatic publication, check `publication-needed`, not only `release-commit`
   - PRs created with `GITHUB_TOKEN` do not start PR workflows automatically; review required checks and token setup separately.
 
 Local verification does not prove hosted release readiness or authorize a real release.
-For Action interface changes and publication recovery, use the [pinned migration guide](https://github.com/changenote/action/blob/339f86c81883cb39f3003a38534ca87c97d1d7c2/docs/migration.md).
+For Action interface changes and publication recovery, use the [pinned migration guide](https://github.com/changenote/action/blob/ea79339c2c4d70b5be81251aea922b487c6b496c/docs/migration.md).
 To stop automation, disable the Release workflow.
 For rollback, restore the previous workflow with its matching Action SHA and CLI version.

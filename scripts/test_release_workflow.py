@@ -53,7 +53,7 @@ class ReleaseWorkflow(unittest.TestCase):
             self.assertIn(name, PUBLIC)
             self.assertTrue(step["uses"].endswith("@" + action_pin()))
 
-    def test_two_steps_use_root_auto_with_the_default_cli(self):
+    def test_two_steps_use_root_publication_controls_with_the_default_cli(self):
         self.assertEqual(set(self.workflow["jobs"]), {"release"})
         self.assertEqual(self.job["if"], "github.ref == 'refs/heads/main'")
         self.assertEqual(self.job["runs-on"], "ubuntu-latest")
@@ -62,7 +62,10 @@ class ReleaseWorkflow(unittest.TestCase):
         self.assertRegex(checkout["uses"], r"^actions/checkout@[0-9a-f]{40}$")
         self.assertEqual(checkout["with"], {"persist-credentials": "false"})
         self.assertNotIn("if", self.actions[""])
-        self.assertEqual(self.actions[""]["with"], {"operation": "auto"})
+        self.assertEqual(self.actions[""]["with"], {
+            "push-git-tags": "true",
+            "create-github-releases": "true",
+        })
         self.assertNotIn("cargo install", str(self.job))
         self.assertNotIn("rust-toolchain", str(self.job))
         self.assertTrue(all("run" not in step for step in self.job["steps"]))

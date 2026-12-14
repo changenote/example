@@ -23,7 +23,10 @@ class ActionTemplates(unittest.TestCase):
         workflow = load("root.yml")
         self.assertEqual(workflow, load_workflow(ROOT / ".github/workflows/release.yml"))
         self.assertEqual(len(workflow["jobs"]["release"]["steps"]), 2)
-        self.assertEqual(action_steps(workflow)[""]["with"], {"operation": "auto"})
+        self.assertEqual(action_steps(workflow)[""]["with"], {
+            "push-git-tags": "true",
+            "create-github-releases": "true",
+        })
         self.assertFalse(workflow["on"]["workflow_dispatch"])
 
     def test_composed_and_external_ci_jobs_reuse_one_cli_installation_each(self):
