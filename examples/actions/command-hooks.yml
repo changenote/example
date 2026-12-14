@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       # Configure project runtimes, dependencies, caches, and registry credentials
       # here. The scripts must test/build the verified source before upload.
-      - uses: changenote/action@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         env:
           GH_TOKEN: ${{ github.token }}
         with:

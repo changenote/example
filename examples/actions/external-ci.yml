@@ -26,15 +26,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: changenote/action/setup@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/setup@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         id: cli
-      - uses: changenote/action/prepare@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/prepare@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         with:
           cli-path: ${{ steps.cli.outputs.cli-path }}
           operation: inspect
           node-version: ${{ env.CHANGENOTE_NODE_VERSION }}
           npm-version: ${{ env.CHANGENOTE_NPM_VERSION }}
-      - uses: changenote/action/inspect@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/inspect@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         id: inspect
         with:
           cli-path: ${{ steps.cli.outputs.cli-path }}
@@ -62,15 +62,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: changenote/action/setup@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/setup@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         id: cli
-      - uses: changenote/action/prepare@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/prepare@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         with:
           cli-path: ${{ steps.cli.outputs.cli-path }}
           operation: manage-pr
           node-version: ${{ env.CHANGENOTE_NODE_VERSION }}
           npm-version: ${{ env.CHANGENOTE_NPM_VERSION }}
-      - uses: changenote/action/manage-pr@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/manage-pr@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         with:
           cli-path: ${{ steps.cli.outputs.cli-path }}
 
@@ -92,16 +92,16 @@ jobs:
         with:
           ref: ${{ needs.inspect.outputs.release-commit }}
           persist-credentials: false
-      - uses: changenote/action/setup@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/setup@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         id: cli
-      - uses: changenote/action/prepare@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/prepare@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         with:
           cli-path: ${{ steps.cli.outputs.cli-path }}
           operation: publish
           expected-release-commit: ${{ needs.inspect.outputs.release-commit }}
           node-version: ${{ env.CHANGENOTE_NODE_VERSION }}
           npm-version: ${{ env.CHANGENOTE_NPM_VERSION }}
-      - uses: changenote/action/publish@339f86c81883cb39f3003a38534ca87c97d1d7c2
+      - uses: changenote/action/publish@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
         id: publish
         with:
           cli-path: ${{ steps.cli.outputs.cli-path }}

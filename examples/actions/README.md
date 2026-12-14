@@ -1,7 +1,8 @@
 # Composable release Actions
 
 These templates are inactive because they are outside `.github/workflows/`.
-See [Action PR #9](https://github.com/changenote/action/pull/9) for the interface change and the [inspection template](../inspect/README.md) for read-only reports.
+These templates use [changenote/action v0.5.0](https://github.com/changenote/action/releases/tag/v0.5.0).
+For read-only reports, see the [inspection template](../inspect/README.md).
 
 - [Root workflow](root.yml): start here for built-in publication.
 - [Composed workflow](composed.yml): separate PR management from inspection and publication when you need independent jobs or manual retries.
