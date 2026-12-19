@@ -13,8 +13,8 @@ on:
 permissions:
   contents: read
 env:
-  CHANGENOTE_NODE_VERSION: '26.11.1'
-  CHANGENOTE_NPM_VERSION: '11.20.0'
+  CHANGENOTE_NODE_VERSION: '26.15.1'
+  CHANGENOTE_NPM_VERSION: '11.21.3'
 jobs:
   inspect:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.operation == 'retry-publication')
