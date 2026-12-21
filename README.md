@@ -1,7 +1,7 @@
 # changenote-example
 
 Tested examples for the [changenote CLI](https://github.com/changenote/changenote) and [GitHub Actions](https://github.com/changenote/action).
-Inspect change notes, SemVer release plans, version sources, and release workflows across Python, Node.js, Rust, Go, Android, and Lean 4.
+Inspect changenotes, SemVer release plans, version sources, and release workflows across Python, Node.js, Rust, Go, Android, and Lean 4.
 
 Use `examples/` for isolated experiments. The packages in `packages/` have a real release workflow.
 
@@ -68,7 +68,7 @@ Never copy sample notes into the root `.changenote/` directory: it is an active 
 
 | Guide | Coverage |
 | --- | --- |
-| [Change notes](examples/notes/README.md) | Patch, major, shared, empty, highest-bump, mixed-bump, and multiline notes |
+| [changenotes](examples/notes/README.md) | Patch, major, shared, empty, highest-bump, mixed-bump, and multiline notes |
 | [Release planning](examples/planning/README.md) | Note paths, automatic note names, and fixed version groups |
 | [Version sources](examples/manifests/README.md) | `VERSION`, `pyproject.toml`, `Cargo.toml`, and `package.json` |
 | [Android apps](examples/android/README.md) | Native `gradle.properties` versions and build-code increments |
