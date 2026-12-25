@@ -1,0 +1,32 @@
+{
+  "packages": {
+    "sdk": {
+      "path": "packages/sdk",
+      "version_file": "VERSION",
+      "additional_version_files": ["package.json"]
+    },
+    "tools": {
+      "path": "packages/tools",
+      "version_file": "VERSION"
+    }
+  },
+  "check": {
+    "base_ref": "base",
+    "file_patterns": {
+      "include": ["src/**"],
+      "exclude": ["src/generated/**"]
+    }
+  },
+  "release": {
+    "version_groups": [
+      { "mode": "linked", "packages": ["sdk", "tools"] }
+    ],
+    "paused_packages": ["tools"]
+  },
+  "changelog": {
+    "generator": { "type": "native" },
+    "sections": [
+      { "title": "Fixes", "types": ["fix"] }
+    ]
+  }
+}

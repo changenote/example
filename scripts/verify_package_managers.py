@@ -2,9 +2,9 @@
 
 import argparse
 import json
-from pathlib import Path
 import shutil
 import tempfile
+from pathlib import Path
 
 from verify_examples import ROOT, command, snapshot
 
@@ -33,11 +33,7 @@ def verify(binary, tool):
         before = snapshot(work)
         result = command([str(binary), "version"], work)
         assert json.loads(result.stdout) == expected
-        batch = json.loads((work / ".changenote/releases.json").read_text())
-        assert batch == [
-            {key: value for key, value in release.items() if key != "notes"}
-            for release in expected
-        ]
+        assert not (work / ".changenote/releases.json").exists()
         for package in ("library", "app"):
             manifest_path = f"packages/{package}/package.json"
             manifest = work / manifest_path

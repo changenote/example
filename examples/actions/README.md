@@ -1,7 +1,8 @@
 # Composable release Actions
 
 These templates are inactive because they are outside `.github/workflows/`.
-These templates use [changenote/action v0.5.0](https://github.com/changenote/action/releases/tag/v0.5.0).
+These templates use [changenote/action v0.6.0](https://github.com/changenote/action/releases/tag/v0.6.0).
+Use CLI v0.18.0 or later for [structured settings](../planning/README.md#linked-and-paused-packages).
 For read-only reports, see the [inspection template](../inspect/README.md).
 
 - [Root workflow](root.yml): start here for built-in publication.

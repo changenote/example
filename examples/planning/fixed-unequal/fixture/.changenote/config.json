@@ -9,10 +9,9 @@
       "version_file": "VERSION"
     }
   },
-  "fixed": [
-    [
-      "pkg-node",
-      "pkg-python"
+  "release": {
+    "version_groups": [
+      { "mode": "fixed", "packages": ["pkg-node", "pkg-python"] }
     ]
-  ]
+  }
 }

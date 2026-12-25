@@ -70,6 +70,7 @@ Never copy sample notes into the root `.changenote/` directory: it is an active 
 | --- | --- |
 | [changenotes](examples/notes/README.md) | Patch, major, shared, empty, highest-bump, mixed-bump, and multiline notes |
 | [Release planning](examples/planning/README.md) | Note paths, automatic note names, and fixed version groups |
+| [Structured settings](examples/planning/README.md#linked-and-paused-packages) | File filters, linked and paused packages, additional version files, and native changelog sections |
 | [Version sources](examples/manifests/README.md) | `VERSION`, `pyproject.toml`, `Cargo.toml`, and `package.json` |
 | [Android apps](examples/android/README.md) | Native `gradle.properties` versions and build-code increments |
 | [Blood packages](examples/blood/README.md) | Adopt `package.blood` and release one workspace member without changing its dependents |
@@ -86,10 +87,10 @@ Use the expected changelogs as reference output, not as fixture input.
 ## Verify all examples
 
 Verification requires Git, uv, Python 3.11 or later, and stable Rust with edition 2024 support.
-Install the exact CLI revision used by [CI](.github/workflows/ci.yml):
+Install the [CLI v0.18.0](https://github.com/changenote/changenote/releases/tag/v0.18.0) revision used by [CI](.github/workflows/ci.yml):
 
 ```sh
-cargo install --git https://github.com/changenote/changenote --rev c644511a48a4c09a72b1d7a7b58dc6d6d8f374f5 --locked
+cargo install --git https://github.com/changenote/changenote --rev 2e9b7687b4596183f682f5ce87b000be2b7d3f7c --locked
 ```
 
 This fixture source pin is separate from published CLI versions and the release Action pin.
@@ -105,12 +106,11 @@ For a local CLI build, pass its absolute executable path to `--cli`.
 These checks do not run `version`, `tag`, or publication, and do not contact GitHub.
 Install `actionlint` to include workflow syntax checks.
 
-The optional checks below require a newer CLI than the CI pin.
-They run `version` only on disposable fixture copies.
+The optional checks below use the same CLI. They run `version` only on disposable fixture copies.
 
 ### pnpm and Bun verification
 
-For the [package-manager fixtures](examples/package-managers/README.md#verify-with-a-local-cli-build), install both pnpm and Bun.
+For the [package-manager fixtures](examples/package-managers/README.md#verify-the-workspaces), install both pnpm and Bun.
 
 ### Android verification
 
@@ -145,7 +145,7 @@ Use the isolated [highest-bump fixture](examples/notes/highest/) to test patch a
 
 ## Release automation
 
-The [Release workflow](.github/workflows/release.yml) uses `changenote/action` v0.5.0.
+The [Release workflow](.github/workflows/release.yml) uses [changenote/action v0.6.0](https://github.com/changenote/action/releases/tag/v0.6.0).
 On pushes to `main`, `push-git-tags` and `create-github-releases` enable Git tags and GitHub Releases.
 Manual runs only manage the Release PR.
 The Action SHA does not pin the CLI; different jobs or runs can resolve different CLI versions.
@@ -169,6 +169,6 @@ For automatic publication, check `publication-needed`, not only `release-commit`
   - PRs created with `GITHUB_TOKEN` do not start PR workflows automatically; review required checks and token setup separately.
 
 Local verification does not prove hosted release readiness or authorize a real release.
-For Action interface changes and publication recovery, use the [pinned migration guide](https://github.com/changenote/action/blob/ea79339c2c4d70b5be81251aea922b487c6b496c/docs/migration.md).
+For Action interface changes and publication recovery, use the [pinned migration guide](https://github.com/changenote/action/blob/2e026574151eaa6157d2be6e1dc597e6ca8e4a98/docs/migration.md).
 To stop automation, disable the Release workflow.
 For rollback, restore the previous workflow with its matching Action SHA and CLI version.

@@ -1,8 +1,8 @@
 """Check release routing and safety without running release operations."""
 
-from pathlib import Path
 import re
 import unittest
+from pathlib import Path
 
 import yaml
 
@@ -92,7 +92,7 @@ class ReleaseWorkflow(unittest.TestCase):
         })
 
     def test_fixture_ci_keeps_its_independent_source_pin(self):
-        pin = "c644511a48a4c09a72b1d7a7b58dc6d6d8f374f5"
+        pin = "2e9b7687b4596183f682f5ce87b000be2b7d3f7c"
         ci = (ROOT / ".github/workflows/ci.yml").read_text()
         self.assertEqual(re.findall(r"--rev ([0-9a-f]{40})", ci), [pin])
         self.assertIn("--rev " + pin, (ROOT / "README.md").read_text())

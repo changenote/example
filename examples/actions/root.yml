@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: changenote/action@ea79339c2c4d70b5be81251aea922b487c6b496c # v0.5.0
+      - uses: changenote/action@2e026574151eaa6157d2be6e1dc597e6ca8e4a98 # v0.6.0
         with:
           push-git-tags: 'true'
           create-github-releases: 'true'

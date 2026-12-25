@@ -9,10 +9,9 @@
       "version_file": "package.json"
     }
   },
-  "fixed": [
-    [
-      "library",
-      "app"
+  "release": {
+    "version_groups": [
+      { "mode": "fixed", "packages": ["library", "app"] }
     ]
-  ]
+  }
 }

@@ -1,0 +1,12 @@
+[
+  {
+    "package": "sdk",
+    "old_version": "1.0.0",
+    "version": "1.2.1",
+    "bump": "patch",
+    "tag": "changenote/sdk@v1.2.1",
+    "notes": [
+      "Fix retry handling."
+    ]
+  }
+]
