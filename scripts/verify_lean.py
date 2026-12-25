@@ -40,10 +40,7 @@ def verify(binary):
 
         after = verify_examples.snapshot(work)
         note = ".changenote/sample.md"
-        assert set(after) == (set(before) - {note}) | {
-            "CHANGELOG.md",
-            ".changenote/releases.json",
-        }
+        assert set(after) == (set(before) - {note}) | {"CHANGELOG.md"}
         for path, original in before.items():
             if path != note:
                 content = expected_content if path == "lakefile.toml" else original
@@ -54,10 +51,6 @@ def verify(binary):
         assert after["CHANGELOG.md"].decode() == (
             f"## {version}\n\n### {heading} Changes\n\n- {message}\n\n"
         )
-        batch = json.loads(after[".changenote/releases.json"])
-        assert batch == [
-            {key: value for key, value in release.items() if key != "notes"}
-        ]
         assert read_only(binary, work, "status") == []
         result = verify_examples.command([str(binary), "version"], work)
         assert json.loads(result.stdout) == []

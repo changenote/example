@@ -7,17 +7,12 @@ and `versionCode`.
 
 ## Inspect the plan
 
-Use a local CLI build with Android Gradle properties support.
-The older CI CLI pin does not include this format.
-
-With sibling `changenote` and `example` checkouts, run from the `example` root:
+Install [CLI v0.18.0](../../README.md#verify-all-examples) and run the commands from the repository root.
 
 ```sh
-cargo build --locked --manifest-path ../changenote/Cargo.toml -p changenote
-cli="$(cd ../changenote && pwd)/target/debug/changenote"
 work=$(mktemp -d)
 cp -R examples/android/fixture/. "$work/"
-"$cli" --root "$work" status
+changenote --root "$work" status
 ```
 
 Compare the result with [expected-status.json](expected-status.json).
@@ -25,8 +20,7 @@ Compare the result with [expected-status.json](expected-status.json).
 ## Verify release writes
 
 ```sh
-uv run --no-project python scripts/verify_android.py \
-  --cli ../changenote/target/debug/changenote
+uv run --no-project python scripts/verify_android.py --cli changenote
 ```
 
 This separate verifier needs Python 3.11 or later and a compatible CLI,

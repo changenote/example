@@ -1,31 +1,22 @@
 # Lean 4 package releases
 
 Use the [sample configuration](fixture/.changenote/config.json) to try versioning a Lean package without changing an active package.
-The fixture requires a CLI build with `lakefile.toml` support.
-The older CLI source pin in this repository's CI does not include that support.
-Keep this check separate until a reviewed compatible revision is available.
+Install [CLI v0.18.0](../../README.md#verify-all-examples) and run the commands from the repository root.
 
 ## Inspect the release plan
 
-With sibling `changenote` and `example` checkouts, run from the `example` root:
-
 ```sh
-cargo build --locked --manifest-path ../changenote/Cargo.toml -p changenote
-cli="$(cd ../changenote && pwd)/target/debug/changenote"
 work=$(mktemp -d)
 cp -R examples/lean/fixture/. "$work/"
-"$cli" --root "$work" status
+changenote --root "$work" status
 ```
 
 Compare the result with [expected-status.json](expected-status.json).
 
 ## Verify release writes
 
-Run the separate verifier with the same local build:
-
 ```sh
-uv run --no-project python scripts/verify_lean.py \
-  --cli ../changenote/target/debug/changenote
+uv run --no-project python scripts/verify_lean.py --cli changenote
 ```
 
 The verifier requires Python 3.11 or later and a compatible CLI; it needs

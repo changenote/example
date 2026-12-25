@@ -1,0 +1,36 @@
+[
+  {
+    "package": "sdk",
+    "old_version": "1.0.0",
+    "version": "1.2.1",
+    "bump": "patch",
+    "tag": "changenote/sdk@v1.2.1",
+    "notes": [
+      "Fix retry handling."
+    ],
+    "note_paths": [
+      ".changenote/sdk.md"
+    ],
+    "linked_group": {
+      "members": [
+        "sdk",
+        "tools"
+      ],
+      "base_version": "1.2.0",
+      "source_note_paths": [
+        ".changenote/sdk.md"
+      ]
+    },
+    "note_bumps": [
+      "patch"
+    ],
+    "note_sections": [
+      {
+        "title": "Fixes",
+        "notes": [
+          "Fix retry handling."
+        ]
+      }
+    ]
+  }
+]

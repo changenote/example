@@ -2,10 +2,10 @@
 
 import argparse
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,11 +71,10 @@ def verify_fixture(binary, folder):
         expected = json.loads((folder / "expected-status.json").read_text())
         actual = json.loads(cli(binary, work, "status").stdout)
         assert actual == expected, str(folder)
-        detailed = json.loads(
-            cli(
-                binary, work, "status", "--include-note-paths", "--include-note-bumps"
-            ).stdout
-        )
+        flags = ["--include-note-paths", "--include-note-bumps"]
+        if folder.name == "linked-paused":
+            flags.append("--include-note-sections")
+        detailed = json.loads(cli(binary, work, "status", *flags).stdout)
         if (folder / "expected-details.json").exists():
             assert detailed == json.loads(
                 (folder / "expected-details.json").read_text()
@@ -105,10 +104,35 @@ def verify_fixture(binary, folder):
                         )
                 # Static excerpts are also covered by Rust changelog golden tests.
                 assert expected_log.read_text() == entry
+        if folder.name == "linked-paused":
+            verify_structured_settings(binary, work)
         if folder.name == "manifests":
             original = (work / "packages/pkg-node/package.json").read_bytes()
             expected_json = (folder / "expected-package.json").read_bytes()
             assert expected_json == original.replace(b'"1.2.3"', b'"1.2.4"', 1)
+
+
+def verify_structured_settings(binary, work):
+    git(work, "init", "-qb", "main")
+    commit(work)
+    git(work, "branch", "base")
+    sdk = work / "packages/sdk"
+    (sdk / "src/generated").mkdir(parents=True)
+    (sdk / "src/generated/data.js").write_text("export default 1;\n")
+    commit(work)
+    report = json.loads(cli(binary, work, "check", "--coverage", "package").stdout)
+    assert report["passed"] and not report["changed_packages"]
+
+    (sdk / "src/index.js").write_text("export const retries = 3;\n")
+    commit(work)
+    report = json.loads(
+        cli(binary, work, "check", "--coverage", "package", code=1).stdout
+    )
+    assert report["uncovered_packages"] == ["sdk"]
+
+    # The additional manifest must still match the primary version.
+    (sdk / "package.json").write_text('{"name": "sdk", "version": "9.0.0"}\n')
+    cli(binary, work, "status", code=1)
 
 
 def verify_creation(binary):
@@ -341,15 +365,17 @@ def main():
     for name in ("patch", "highest", "mixed", "multiline", "major", "shared", "empty"):
         verify_fixture(binary, ROOT / "examples/notes" / name)
     verify_fixture(binary, ROOT / "examples/manifests")
-    for name in ("provenance", "fixed-equal", "fixed-unequal"):
+    for name in ("provenance", "fixed-equal", "fixed-unequal", "linked-paused"):
         verify_fixture(binary, ROOT / "examples/planning" / name)
+    for tool in ("pnpm", "bun"):
+        verify_fixture(binary, ROOT / "examples/package-managers" / tool)
     verify_creation(binary)
     verify_generated(binary)
     verify_inspection_reports()
     verify_check(binary)
     assert snapshot(ROOT) == before, "Verifier changed the example repository"
     print(
-        "Verified 11 fixtures, named/generated notes, PR checks, inspection mock reports, and failure paths; no release actions ran."
+        "Verified 14 fixtures, named/generated notes, PR checks, inspection mock reports, and failure paths; no release actions ran."
     )
 
 
