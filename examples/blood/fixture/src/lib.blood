@@ -1,0 +1,9 @@
+namespace demo
+
+pub fn greeting() -> str {
+    "Hello"
+}
+
+test "returns a greeting" {
+    assert greeting() == "Hello"
+}

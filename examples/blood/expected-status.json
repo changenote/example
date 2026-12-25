@@ -1,0 +1,12 @@
+[
+  {
+    "package": "helper",
+    "old_version": "0.1.0",
+    "version": "0.2.0",
+    "bump": "minor",
+    "tag": "changenote/helper@v0.2.0",
+    "notes": [
+      "Add the double function."
+    ]
+  }
+]

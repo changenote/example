@@ -1,7 +1,7 @@
 # changenote-example
 
 Tested examples for the [changenote CLI](https://github.com/changenote/changenote) and [GitHub Actions](https://github.com/changenote/action).
-Inspect changenotes, SemVer release plans, version sources, and release workflows across Python, Node.js, Rust, Go, Android, and Lean 4.
+Inspect changenotes, SemVer release plans, version sources, and release workflows across Python, Node.js, Rust, Go, Android, Blood, and Lean 4.
 
 Use `examples/` for isolated experiments. The packages in `packages/` have a real release workflow.
 
@@ -72,6 +72,7 @@ Never copy sample notes into the root `.changenote/` directory: it is an active 
 | [Release planning](examples/planning/README.md) | Note paths, automatic note names, and fixed version groups |
 | [Version sources](examples/manifests/README.md) | `VERSION`, `pyproject.toml`, `Cargo.toml`, and `package.json` |
 | [Android apps](examples/android/README.md) | Native `gradle.properties` versions and build-code increments |
+| [Blood packages](examples/blood/README.md) | Adopt `package.blood` and release one workspace member without changing its dependents |
 | [Lean 4 packages](examples/lean/README.md) | Native `lakefile.toml` versions and unchanged toolchain pins |
 | [pnpm and Bun](examples/package-managers/README.md) | Offline workspace releases with existing pnpm and Bun text lockfiles |
 | [PR note checks](examples/check/README.md) | Committed changes, missing notes, and release exemptions |
@@ -104,7 +105,7 @@ For a local CLI build, pass its absolute executable path to `--cli`.
 These checks do not run `version`, `tag`, or publication, and do not contact GitHub.
 Install `actionlint` to include workflow syntax checks.
 
-The three optional checks below require a newer local CLI build than the CI pin.
+The optional checks below require a newer CLI than the CI pin.
 They run `version` only on disposable fixture copies.
 
 ### pnpm and Bun verification
@@ -114,6 +115,10 @@ For the [package-manager fixtures](examples/package-managers/README.md#verify-wi
 ### Android verification
 
 The [Android check](examples/android/README.md) needs no Java, Gradle, or Android SDK.
+
+### Blood verification
+
+The [Blood check](examples/blood/README.md#verify-the-release) requires changenote 0.17.0 or later, not the Blood compiler.
 
 ### Lean 4 verification
 

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/changenote/changenote/main/schema.json",
+  "packages": {
+    "demo": {
+      "path": ".",
+      "version_file": "package.blood"
+    },
+    "cli": {
+      "path": "apps/cli",
+      "version_file": "package.blood"
+    },
+    "helper": {
+      "path": "pkg/helper",
+      "version_file": "package.blood"
+    }
+  }
+}
