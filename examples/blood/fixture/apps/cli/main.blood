@@ -1,0 +1,5 @@
+namespace cli
+
+pub fn main() {
+    assert helper.double(21) == 42
+}

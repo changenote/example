@@ -1,0 +1,9 @@
+namespace helper
+
+pub fn double(value: i32) -> i32 {
+    value + value
+}
+
+test "doubles a number" {
+    assert double(21) == 42
+}
