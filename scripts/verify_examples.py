@@ -268,8 +268,6 @@ def verify_inspection_reports():
             assert all(isinstance(reason, str) for reason in entry["conflicts"])
             assert bool(entry["conflicts"]) == (entry["action"] == "conflict")
         assert any(p["action"] == "conflict" for p in plan) == (kind == "conflict")
-    readme = (ROOT / "README.md").read_text()
-    pin = re.search(r"--rev ([0-9a-f]{40})", readme).group(1)
     template = (reports / "workflow.yml").read_text()
     release = (ROOT / ".github/workflows/release.yml").read_text()
     action_pin = re.search(r"changenote/action@([0-9a-f]{40})", release).group(1)
@@ -277,9 +275,6 @@ def verify_inspection_reports():
     assert "changenote/action/inspect@" + action_pin in template
     assert re.search(r"^\s+version:", template + "\n" + release, re.MULTILINE) is None
     assert "cargo install" not in template
-    content = (ROOT / ".github/workflows/ci.yml").read_text()
-    revisions = re.findall(r"--rev (\S+)", content)
-    assert revisions and all(revision == pin for revision in revisions)
     assert not (ROOT / ".github/workflows/inspect.yml").exists()
 
 

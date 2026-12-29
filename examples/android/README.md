@@ -7,7 +7,7 @@ and `versionCode`.
 
 ## Inspect the plan
 
-Install [CLI v0.18.0](../../README.md#verify-all-examples) and run the commands from the repository root.
+Install the [latest CLI](../../README.md#uv) and run the commands from the repository root.
 
 ```sh
 work=$(mktemp -d)

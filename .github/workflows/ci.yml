@@ -16,10 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - name: Install changenote v0.18.0
-        run: cargo install --git https://github.com/changenote/changenote --rev 2e9b7687b4596183f682f5ce87b000be2b7d3f7c --locked
+      - uses: changenote/action/setup@2e026574151eaa6157d2be6e1dc597e6ca8e4a98 # v0.6.0
       - name: Verify isolated examples
         run: uv run --no-project python scripts/verify_examples.py --cli changenote
       - name: Verify release workflow metadata

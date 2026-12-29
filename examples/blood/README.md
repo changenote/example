@@ -1,6 +1,6 @@
 # Blood package releases
 
-Use changenote [0.17.0](https://github.com/changenote/changenote/releases/tag/v0.17.0) or later.
+Install the [latest CLI](../../README.md#uv).
 The CLI reads `package.blood` without running Blood.
 
 Run the examples from the `example` repository root.
@@ -41,11 +41,10 @@ at `0.1.0`. Changenote does not update dependency declarations or `package.lock`
 
 ## Verify the release
 
-With uv and Python 3.11 or later, run the verifier with CLI 0.18.0
-without changing your installed CLI:
+Use uv and Python 3.12 or later to test the latest stable CLI without changing your installed tools:
 
 ```sh
-uv run --no-project --with changenote==0.18.0 python scripts/verify_blood.py --cli changenote
+uv run --no-project --refresh --with changenote python scripts/verify_blood.py --cli changenote
 ```
 
 The verifier runs `version` only in a temporary copy. It compares the

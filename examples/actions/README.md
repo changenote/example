@@ -1,8 +1,8 @@
 # Composable release Actions
 
 These templates are inactive because they are outside `.github/workflows/`.
-These templates use [changenote/action v0.6.0](https://github.com/changenote/action/releases/tag/v0.6.0).
-Use CLI v0.18.0 or later for [structured settings](../planning/README.md#linked-and-paused-packages).
+They use [changenote/action v0.6.0](https://github.com/changenote/action/releases/tag/v0.6.0) with the latest stable CLI from PyPI.
+See the [structured settings example](../planning/README.md#linked-and-paused-packages) for package configuration.
 For read-only reports, see the [inspection template](../inspect/README.md).
 
 - [Root workflow](root.yml): start here for built-in publication.

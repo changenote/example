@@ -1,6 +1,7 @@
 # Release planning examples
 
-Use [CLI v0.18.0](../../README.md#verify-all-examples) or later. Run commands from the example repository root and copy fixtures before use.
+Install the [latest CLI](../../README.md#uv).
+Run commands from the example repository root and copy fixtures before use.
 
 ## Note provenance
 

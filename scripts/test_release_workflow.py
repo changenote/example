@@ -91,11 +91,14 @@ class ReleaseWorkflow(unittest.TestCase):
             "group": "changenote-release-main", "cancel-in-progress": "false",
         })
 
-    def test_fixture_ci_keeps_its_independent_source_pin(self):
-        pin = "2e9b7687b4596183f682f5ce87b000be2b7d3f7c"
-        ci = (ROOT / ".github/workflows/ci.yml").read_text()
-        self.assertEqual(re.findall(r"--rev ([0-9a-f]{40})", ci), [pin])
-        self.assertIn("--rev " + pin, (ROOT / "README.md").read_text())
+    def test_fixture_ci_uses_the_latest_cli(self):
+        ci = load_workflow(ROOT / ".github/workflows/ci.yml")
+        steps = ci["jobs"]["verify"]["steps"]
+        setup = action_steps(ci)["setup"]
+        self.assertNotIn("version", setup.get("with", {}))
+        verify = next(step for step in steps if "scripts/verify_examples.py" in step.get("run", ""))
+        self.assertLess(steps.index(setup), steps.index(verify))
+        self.assertEqual(verify["run"], "uv run --no-project python scripts/verify_examples.py --cli changenote")
 
 
 if __name__ == "__main__":

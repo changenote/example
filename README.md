@@ -16,7 +16,7 @@ Cargo installation requires stable Rust with edition 2024 support.
 Install the CLI, then run it:
 
 ```sh
-uv tool install changenote
+uv tool install --upgrade changenote
 changenote --help
 ```
 
@@ -25,7 +25,7 @@ changenote --help
 Run the CLI without a separate installation:
 
 ```sh
-uvx changenote --help
+uvx changenote@latest --help
 ```
 
 ### Cargo
@@ -37,8 +37,8 @@ cargo install changenote --locked
 changenote --help
 ```
 
-These commands use published releases.
-For exact fixture output, use the source revision in [Verify all examples](#verify-all-examples).
+[CI](.github/workflows/ci.yml) tests the examples with the latest stable CLI from PyPI.
+Use uv to [run the same checks locally](#verify-all-examples).
 
 The CLI includes agent instructions:
 
@@ -46,7 +46,7 @@ The CLI includes agent instructions:
 changenote skill
 ```
 
-With uvx, use `uvx changenote skill` instead.
+With uvx, use `uvx changenote@latest skill` instead.
 See [AGENTS.md](AGENTS.md) for this repository's agent requirements.
 
 ## Try an isolated fixture
@@ -80,33 +80,27 @@ Never copy sample notes into the root `.changenote/` directory: it is an active 
 | [Release Actions](examples/actions/README.md) | Root, composed, command-hook, and external-CI workflow templates |
 | [Publication inspection](examples/inspect/README.md) | Read-only workflow template and mock publication reports |
 
-These examples cover specific CLI and Action revisions, not every feature of the latest release.
 The workflow templates remain inactive outside `.github/workflows/`.
 Use the expected changelogs as reference output, not as fixture input.
 
 ## Verify all examples
 
-Verification requires Git, uv, Python 3.11 or later, and stable Rust with edition 2024 support.
-Install the [CLI v0.18.0](https://github.com/changenote/changenote/releases/tag/v0.18.0) revision used by [CI](.github/workflows/ci.yml):
+Verification requires Git, uv, and Python 3.12 or later.
+CI uses `changenote/action/setup` without a `version` input.
+To test the latest stable CLI without changing your installed tools, run these commands from the repository root:
 
 ```sh
-cargo install --git https://github.com/changenote/changenote --rev 2e9b7687b4596183f682f5ce87b000be2b7d3f7c --locked
-```
-
-This fixture source pin is separate from published CLI versions and the release Action pin.
-Run the checks from the repository root:
-
-```sh
-uv run --no-project python scripts/verify_examples.py --cli changenote
+uv run --no-project --refresh --with changenote python scripts/verify_examples.py --cli changenote
 uv run --no-project --with pyyaml python -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-For a local CLI build, pass its absolute executable path to `--cli`.
+To test a local build, omit `--refresh --with changenote` and pass its absolute executable path to `--cli`.
 
 These checks do not run `version`, `tag`, or publication, and do not contact GitHub.
 Install `actionlint` to include workflow syntax checks.
 
-The optional checks below use the same CLI. They run `version` only on disposable fixture copies.
+For the optional checks below, [install or update the CLI](#uv) first.
+These checks run `version` only on disposable fixture copies.
 
 ### pnpm and Bun verification
 
@@ -118,7 +112,7 @@ The [Android check](examples/android/README.md) needs no Java, Gradle, or Androi
 
 ### Blood verification
 
-The [Blood check](examples/blood/README.md#verify-the-release) requires changenote 0.17.0 or later, not the Blood compiler.
+The [Blood check](examples/blood/README.md#verify-the-release) does not require the Blood compiler.
 
 ### Lean 4 verification
 

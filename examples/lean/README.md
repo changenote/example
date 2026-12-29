@@ -1,7 +1,7 @@
 # Lean 4 package releases
 
 Use the [sample configuration](fixture/.changenote/config.json) to try versioning a Lean package without changing an active package.
-Install [CLI v0.18.0](../../README.md#verify-all-examples) and run the commands from the repository root.
+Install the [latest CLI](../../README.md#uv) and run the commands from the repository root.
 
 ## Inspect the release plan
 
