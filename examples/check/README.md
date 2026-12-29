@@ -78,5 +78,5 @@ Use `--since` to override the configured base for one check.
 ## Limits and failure cases
 
 - A passing PR-level check is not proof that every changed package has a note.
-- Fetch full history and the base ref in CI. See the [core CI example](https://github.com/changenote/changenote/blob/main/docs/checks.md) for a workflow with a pinned CLI.
+- Fetch full history and the base ref in CI. See the [CLI-only CI example](https://github.com/changenote/action/blob/main/docs/checks.md#cli-only-ci-example).
 - Define how documentation-only PRs and generated Release PRs are exempted before making the job required. The [example verifier](../../scripts/verify_examples.py) does not impose a note policy on this repository.
